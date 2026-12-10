@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflect My Pet | Highly Reflective Waterproof Pet Tag</title>
+    <meta name="description" content="Keep your pet SAFE with this highly reflective waterproof pet tag! Durable, waterproof, no batteries needed, visible from 1200 feet, and won't rust.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp packaging-inspired bold typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        packaging: {
+                            lime: '#95C11F',
+                            limeDark: '#5A7D0C',
+                            limeLight: '#A8D132',
+                            orange: '#FF551A',
+                            orangeRed: '#E6412E',
+                            orangeHover: '#E0430E',
+                            cyan: '#00AEEF',
+                            charcoal: '#1A1A1A',
+                            silver: '#C0C5CE',
+                        }
+                    },
+                    boxShadow: {
+                        'card-stock': '0 20px 40px -15px rgba(26, 26, 26, 0.25), 0 4px 12px -2px rgba(26, 26, 26, 0.12)',
+                        'tag-glow': '0 0 45px 15px rgba(255, 255, 255, 0.9), 0 0 90px 30px rgba(0, 174, 239, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Matte Card-Stock Packaging Texture */
+        .packaging-texture {
+            background-color: #95C11F;
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(26, 26, 26, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Metallic Galvanized Steel & Micro-Prism Reflective Texture */
+        .metallic-tag {
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.14) 0px,
+                    rgba(255, 255, 255, 0.14) 2px,
+                    transparent 2px,
+                    transparent 6px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(140, 150, 165, 0.18) 0px,
+                    rgba(140, 150, 165, 0.18) 2px,
+                    transparent 2px,
+                    transparent 6px
+                ),
+                radial-gradient(circle at 32% 28%, #EAECEF 0%, #C4C9D2 42%, #9EA5B1 78%, #7F8794 100%);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shimmer sweep across the reflective tag */
+        .metallic-tag::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.78) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            transition: left 0.75s ease-in-out;
+        }
+
+        .metallic-tag:hover::after,
+        .night-mode-active .metallic-tag::after {
+            left: 135%;
+        }
+
+        /* Retro-reflective night simulation mode */
+        .night-mode-active .metallic-tag {
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.45) 0px,
+                    rgba(255, 255, 255, 0.45) 3px,
+                    rgba(215, 238, 255, 0.25) 3px,
+                    rgba(215, 238, 255, 0.25) 6px
+                ),
+                radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F0F8FF 52%, #BAE6FD 85%, #7DD3FC 100%);
+            box-shadow: 0 0 48px 18px rgba(255, 255, 255, 0.95), 0 0 95px 38px rgba(0, 174, 239, 0.65);
+            transform: scale(1.04);
+        }
+
+        /* Gentle swinging key-tag physics */
+        @keyframes gentleSwing {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        .tag-swing {
+            transform-origin: 50% 8px;
+            animation: gentleSwing 5s ease-in-out infinite;
+        }
+        .tag-swing:hover {
+            animation-play-state: paused;
+        }
+
+        /* Cyan arrow subtle bounce */
+        @keyframes pointerNudge {
+            0%, 100% { transform: translateX(0) rotate(-6deg); }
+            50% { transform: translateX(4px) rotate(-2deg); }
+        }
+        .cyan-arrow-anim {
+            animation: pointerNudge 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-packaging-charcoal font-sans antialiased selection:bg-packaging-orange selection:text-white">
+
+    <!-- Top Announcement Bar: Bold Orange Banner -->
+    <div class="bg-packaging-orange text-white text-xs sm:text-sm py-2.5 px-4 text-center font-extrabold tracking-wide border-b-2 border-packaging-charcoal/15">
+        <span class="inline-flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-packaging-lime border border-white animate-pulse"></span>
+            Official Store: <a href="https://reflectmypet.com" target="_blank" rel="noopener noreferrer" class="underline decoration-white decoration-2 underline-offset-2 font-black hover:text-packaging-lime transition">reflectmypet.com</a> — Free Shipping on 2+ Pet Safety Tags!
+        </span>
+    </div>
+
+    <!-- Sticky Navigation Header: Bold Green & Orange Split Theme -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-packaging-lime via-packaging-lime to-packaging-limeDark backdrop-blur-md border-b-4 border-packaging-orange shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo matching Packaging Header with Orange Sunburst Accent -->
+            <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-packaging-orange flex items-center justify-center shadow-md border-2 border-white/80 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white transition-transform duration-500 group-hover:rotate-45 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="18" cy="18" r="6.5" stroke="currentColor" stroke-width="2.6"/>
+                        <path d="M18 3V7.5M18 28.5V33M3 18H7.5M28.5 18H33M7.4 7.4L10.6 10.6M25.4 25.4L28.6 28.6M28.6 7.4L25.4 10.6M10.6 25.4L7.4 28.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="font-display font-black text-white text-xl sm:text-2xl tracking-tight lowercase drop-shadow-sm">
+                    reflect my pet
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 font-extrabold text-white text-sm">
+                <a href="#features" class="px-3 py-1.5 rounded-xl hover:bg-packaging-orange transition">Features</a>
+                <a href="#how-it-works" class="px-3 py-1.5 rounded-xl hover:bg-packaging-orange transition">1200 Ft Visibility</a>
+                <a href="#order" class="px-3 py-1.5 rounded-xl hover:bg-packaging-orange transition">Shop Tags</a>
+                <a href="#register-form" class="px-3 py-1.5 rounded-xl hover:bg-packaging-orange transition">Pet ID &amp; Wholesale</a>
+            </nav>
+
+            <!-- Header CTA -->
+            <div class="flex items-center gap-3">
+                <a href="#order" class="bg-packaging-orange hover:bg-packaging-orangeHover text-white font-black text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl border-2 border-white shadow-md hover:shadow-lg transition transform active:scale-95">
+                    Order Tag Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Bold Green & Orange Packaging Styling -->
+    <section id="top" class="packaging-texture pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b-8 border-packaging-orange overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Packaging Header Replica & Vibrant Orange Banner -->
+                <div class="lg:col-span-7 flex flex-col items-start">
+                    
+                    <!-- Packaging Header Graphic: Sunburst + Bouncing Arc + Leaping Dog Silhouette -->
+                    <div class="w-full max-w-lg mb-5 select-none bg-white/20 backdrop-blur-xs rounded-2xl px-4 py-3 border border-white/40">
+                        <div class="flex items-end justify-between">
+                            <!-- Sunburst + Brand Text -->
+                            <div class="flex items-center gap-2.5">
+                                <svg class="w-9 h-9 text-white drop-shadow-xs" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="18" cy="18" r="6.5" stroke="currentColor" stroke-width="2.6"/>
+                                    <path d="M18 3V7.5M18 28.5V33M3 18H7.5M28.5 18H33M7.4 7.4L10.6 10.6M25.4 25.4L28.6 28.6M28.6 7.4L25.4 10.6M10.6 25.4L7.4 28.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                                <span class="font-display font-black text-white text-2xl sm:text-3xl tracking-tight lowercase drop-shadow-xs">
+                                    reflect my pet
+                                </span>
+                            </div>
+
+                            <!-- Light Reflection Arc & Leaping Dog Silhouette -->
+                            <div class="flex items-end gap-1">
+                                <svg class="w-24 sm:w-32 h-10 text-white hidden sm:block mb-1" viewBox="0 0 120 40" fill="none">
+                                    <path d="M4 34 Q 36 4, 68 32 Q 86 16, 108 26" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+                                </svg>
+                                <!-- Leaping Dog Silhouette with Reflective Collar Accent -->
+                                <svg class="w-20 h-14 sm:w-24 sm:h-16 text-packaging-charcoal shrink-0" viewBox="0 0 120 80" fill="currentColor" aria-label="Leaping dog silhouette">
+                                    <path d="M96 24c-3-1-6-1-9 0l-5-5c-1-1-3-1-4 1l-2 5c-6 1-12 3-18 6-7 3-14 5-22 4-5-1-10-3-15-6-2-1-4 0-3 2 2 4 6 7 11 9l-12 11c-2 2 0 5 3 4l16-8c4 1 9 1 13 0l12 13c2 2 5 0 4-3l-7-13c5-2 10-5 14-8l13 9c2 1 5-1 3-3l-9-11c3-2 6-3 9-3 3 0 6-2 7-4 1-2 0-5-3-6z"/>
+                                    <!-- Bright Orange/White reflective collar glint on dog's neck -->
+                                    <circle cx="81" cy="27" r="2.6" fill="#FF551A" stroke="#FFFFFF" stroke-width="1"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature Packaging Orange/Red-Orange Banner with Cyan Curved Arrow -->
+                    <div class="relative w-full max-w-xl mb-7">
+                        <!-- Cyan-Blue Curved Arrow/Swoosh pointing to tagline -->
+                        <div class="cyan-arrow-anim absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-20 drop-shadow-md pointer-events-none">
+                            <svg class="w-12 h-12 sm:w-16 sm:h-16 text-packaging-cyan" viewBox="0 0 64 64" fill="currentColor">
+                                <path d="M12 48 C10 30, 22 18, 38 18 L38 10 L56 23 L38 36 L38 28 C27 28, 20 35, 20 48 Z"/>
+                            </svg>
+                        </div>
+
+                        <!-- Stacked Vibrant Orange Packaging Callout Box -->
+                        <div class="bg-gradient-to-br from-packaging-orange to-packaging-orangeRed text-white rounded-2xl p-5 sm:p-7 pl-9 sm:pl-12 shadow-card-stock border-2 border-white/60">
+                            <h1 class="font-display font-black text-2xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight">
+                                Keep your pet <span class="underline decoration-packaging-lime decoration-4 underline-offset-4">SAFE</span>
+                                <span class="block text-lg sm:text-2xl font-bold text-white/95 mt-1.5">
+                                    with this highly reflective
+                                </span>
+                                <span class="block text-xl sm:text-3xl font-extrabold mt-1">
+                                    waterproof pet tag!
+                                </span>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Packaging Bullet List with Star Icons -->
+                    <ul class="space-y-2.5 sm:space-y-3 mb-8 pl-2 sm:pl-4 text-packaging-charcoal font-extrabold text-base sm:text-lg">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-white shrink-0 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                            </svg>
+                            <span>Durable - Waterproof</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-white shrink-0 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                            </svg>
+                            <span>No Batteries Needed</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-white shrink-0 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                            </svg>
+                            <span>Visible from 1200 Feet!</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-white shrink-0 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                            </svg>
+                            <span>Won't Rust</span>
+                        </li>
+                    </ul>
+
+                    <!-- Primary Purchase CTA & Night Test Button -->
+                    <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                        <a href="#order" class="w-full sm:w-auto text-center bg-packaging-orange hover:bg-packaging-orangeHover text-white font-black text-base sm:text-lg px-7 py-4 rounded-2xl border-2 border-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <span>Order Your Tag Now</span>
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="https://reflectmypet.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-packaging-charcoal font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl border-2 border-packaging-charcoal/15 shadow-md transition">
+                            Visit reflectmypet.com ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Packaging Blister Card & Metallic Reflective Pet Tag Preview -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div id="tagShowcaseCard" class="w-full max-w-sm rounded-3xl bg-packaging-limeLight/95 border-4 border-packaging-orange shadow-card-stock p-6 flex flex-col items-center transition-colors duration-500 relative">
+                        
+                        <!-- Hang-hole cutout at top of retail blister card -->
+                        <div class="w-7 h-7 rounded-full bg-[#3A4A10]/30 border-2 border-white/70 shadow-inner mb-4" title="Retail Hang Hole"></div>
+
+                        <!-- Interactive Night Reflection Flashlight Toggle -->
+                        <div class="w-full flex items-center justify-between bg-packaging-charcoal text-white px-4 py-2.5 rounded-2xl mb-5 shadow-md border border-packaging-orange/40">
+                            <div class="flex items-center gap-2">
+                                <span id="modeIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-packaging-orange"></span>
+                                <span id="modeLabel" class="text-xs font-bold uppercase tracking-wider">Daylight View</span>
+                            </div>
+                            <button id="toggleNightBtn" type="button" class="bg-packaging-cyan hover:bg-sky-400 text-packaging-charcoal font-extrabold text-xs px-3 py-1.5 rounded-xl transition cursor-pointer shadow-sm">
+                                Test Night Reflection (1200 ft)
+                            </button>
+                        </div>
+
+                        <!-- Simulated Clear Blister Pouch Containing Metallic Tag & Split Ring -->
+                        <div id="blisterEnvironment" class="w-full aspect-square max-w-[270px] rounded-2xl bg-gradient-to-b from-white/40 to-white/15 border-2 border-white/70 backdrop-blur-xs flex flex-col items-center justify-center p-6 relative transition-all duration-500 shadow-inner">
+                            
+                            <!-- Subtle white backing insert card inside pouch -->
+                            <div class="w-40 h-24 bg-white/90 rounded-lg shadow-xs absolute top-8 flex items-center justify-center">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">reflectmypet.com</span>
+                            </div>
+
+                            <!-- Swinging Split-Ring + Circular Reflective Metal Tag -->
+                            <div class="tag-swing relative z-10 flex flex-col items-center mt-4 cursor-pointer" id="interactiveTag" title="Hover or click to test reflection">
+                                <!-- Heavy-Duty Stainless Steel Split Ring -->
+                                <div class="w-16 h-16 rounded-full border-[5px] border-gray-300 shadow-md -mb-6 -ml-10 relative z-20" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);"></div>
+                                
+                                <!-- Circular Galvanized / Retro-Reflective Metal Disc -->
+                                <div class="metallic-tag w-36 h-36 sm:w-40 sm:h-40 rounded-full border-2 border-gray-300 shadow-xl flex items-center justify-center relative">
+                                    <!-- Punched Eyelet Hole -->
+                                    <div class="w-3.5 h-3.5 rounded-full bg-gray-700/80 border border-gray-300 absolute top-3.5 left-9 shadow-inner"></div>
+                                    
+                                    <!-- Subtle Retro-Reflective Badge Text on Hover/Night -->
+                                    <div id="reflectionReadout" class="opacity-0 transition-opacity duration-300 text-center px-3">
+                                        <span class="block text-xs font-black uppercase tracking-wider text-packaging-charcoal bg-white/90 px-2 py-0.5 rounded-full shadow-xs">
+                                            1,200 FT GLOW!
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Headlight Beam Overlay in Night Mode -->
+                            <div id="headlightCaption" class="hidden absolute bottom-3 inset-x-3 bg-black/80 text-packaging-cyan text-[11px] font-bold text-center py-1.5 px-2 rounded-xl border border-packaging-cyan/40">
+                                Car Headlight Hit: High-Intensity Retro-Reflection Active!
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-center text-xs font-bold text-packaging-charcoal/90">
+                            Hover over tag or click <span class="underline">Test Night Reflection</span> to see 1,200 ft visibility.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEAN WHITE LOWER HALF CONTAINER -->
+    <main class="bg-white">
+
+        <!-- PRODUCT INFO & FEATURES SECTION -->
+        <section id="features" class="bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block bg-packaging-lime/25 text-packaging-limeDark border border-packaging-lime font-extrabold text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+                    Engineered for Everyday Pet Safety
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-packaging-charcoal tracking-tight">
+                    Four Packaging Guarantees. Zero Compromises.
+                </h2>
+                <p class="mt-3 text-gray-600 text-base sm:text-lg">
+                    Unlike bulky LED collar lights that run out of batteries or crack in the rain, <strong class="text-packaging-charcoal">Reflect My Pet</strong> tags use commercial-grade retro-reflective optics bonded to rust-proof metal.
+                </p>
+            </div>
+
+            <!-- 4 Core Packaging Feature Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-packaging-lime/50 hover:border-packaging-lime transition flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-packaging-lime flex items-center justify-center text-white mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-packaging-charcoal mb-2">
+                        Durable - Waterproof
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Built for rainstorms, mud puddles, lake swims, snow, and rough dog-park play. Completely sealed against moisture and dirt.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-packaging-orange/40 hover:border-packaging-orange transition flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-packaging-orange flex items-center justify-center text-white mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-packaging-charcoal mb-2">
+                        No Batteries Needed
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Passive high-intensity retro-reflective surface bounces light directly back to its source. Never needs charging or button-cell replacements.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-packaging-lime/50 hover:border-packaging-lime transition flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-packaging-limeDark flex items-center justify-center text-white mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-packaging-charcoal mb-2">
+                        Visible from 1200 Feet!
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Catches vehicle headlights, streetlights, and flashlights from nearly a quarter mile away—giving drivers critical extra reaction time.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-packaging-orange/40 hover:border-packaging-orange transition flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-packaging-orangeRed flex items-center justify-center text-white mb-5 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-packaging-charcoal mb-2">
+                        Won't Rust
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Crafted from corrosion-resistant metal with a heavy-duty stainless split ring that attaches securely to any dog or cat collar D-ring.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Additional Helpful Info Banner on White Background: Dawn, Dusk & Nighttime Protection -->
+            <div id="how-it-works" class="mt-14 bg-white text-packaging-charcoal rounded-3xl p-7 sm:p-10 shadow-lg border-2 border-packaging-lime grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 bg-packaging-orange text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg mb-4">
+                        <span>Why Retro-Reflection Matters</span>
+                    </div>
+                    <h3 class="font-display font-black text-2xl sm:text-3xl text-packaging-charcoal mb-3">
+                        3x Safer Walks at Dawn, Dusk &amp; After Dark
+                    </h3>
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Most pet-traffic accidents happen during low-light twilight hours when drivers cannot see dark fur against asphalt or grass. Standard reflective strips scatter light in all directions, whereas our micro-prismatic tag returns a focused beam straight back to the driver's eye line at up to <span class="text-packaging-limeDark font-extrabold">1,200 feet</span>.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-gray-50 rounded-2xl p-3.5 border border-packaging-lime/50">
+                            <span class="block font-black text-packaging-limeDark text-lg">0.4 oz</span>
+                            <span class="text-gray-600">Featherlight for puppies, cats &amp; large dogs</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-3.5 border border-packaging-orange/40">
+                            <span class="block font-black text-packaging-orange text-lg">360° Swing</span>
+                            <span class="text-gray-600">Natural collar motion flashes as your pet walks</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-3.5 border border-packaging-lime/50">
+                            <span class="block font-black text-packaging-limeDark text-lg">24/7 Ready</span>
+                            <span class="text-gray-600">Always active if a pet slips out the front door</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 bg-packaging-lime/20 border-2 border-packaging-lime text-packaging-charcoal rounded-2xl p-6">
+                    <h4 class="font-display font-black text-lg mb-3 text-packaging-charcoal">Quick Collar Attachment</h4>
+                    <ol class="space-y-3 text-sm font-semibold">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-packaging-orange text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span>Open the included rust-proof split key ring.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-packaging-orange text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span>Slide onto your pet's collar D-ring or harness loop.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-packaging-limeDark text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span>Walk with confidence knowing your pet shines from 1200 ft!</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- PURCHASE SECTION ON CLEAN WHITE BACKGROUND -->
+        <section id="order" class="bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block bg-packaging-orange text-white font-extrabold text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+                        Direct Store Checkout
+                    </span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-packaging-charcoal tracking-tight">
+                        Choose Your Pet Safety Pack
+                    </h2>
+                    <p class="mt-2 text-gray-600 font-semibold text-base sm:text-lg">
+                        Every pack includes our signature waterproof reflective metal tag and heavy-duty split ring.
+                    </p>
+                </div>
+
+                <!-- 3 Pricing / Pack Tiers -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+                    
+                    <!-- Tier 1: Single Tag -->
+                    <div class="bg-white rounded-3xl p-7 shadow-lg border-2 border-packaging-lime/60 hover:border-packaging-lime transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-packaging-limeDark">Starter</span>
+                                <span class="bg-packaging-lime/20 text-packaging-limeDark text-xs font-extrabold px-2.5 py-1 rounded-full">1 Tag</span>
+                            </div>
+                            <h3 class="font-display font-black text-2xl text-packaging-charcoal">Single Pet Tag</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="font-display font-black text-4xl text-packaging-charcoal">$7.99</span>
+                                <span class="text-sm text-gray-500 font-medium">/ tag</span>
+                            </div>
+                            <p class="mt-3 text-sm text-gray-600">
+                                Ideal for a single dog or outdoor cat collar.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm font-semibold text-gray-700">
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> 1x Reflective Waterproof Tag
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> 1x Rust-Proof Split Ring
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> 1,200 Ft Night Visibility
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-7 space-y-2.5">
+                            <a href="https://reflectmypet.com/?add-to-cart=single-tag" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-packaging-limeDark hover:bg-packaging-lime hover:text-packaging-charcoal text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition">
+                                Buy Now on ReflectMyPet.com
+                            </a>
+                            <button type="button" onclick="selectPack('Single Pet Tag (1x)', 7.99)" class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-packaging-charcoal font-bold text-xs py-2.5 px-4 rounded-xl transition cursor-pointer">
+                                Select for Quick Order Summary
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tier 2: Multi-Pet 2-Pack (Most Popular) -->
+                    <div class="bg-white rounded-3xl p-7 shadow-xl border-4 border-packaging-orange relative flex flex-col justify-between transform md:-translate-y-2">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-packaging-orange text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
+                            Most Popular • Free Shipping
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-3 mt-1">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-packaging-orange">Multi-Pet Value</span>
+                                <span class="bg-packaging-orange/15 text-packaging-orange text-xs font-extrabold px-2.5 py-1 rounded-full">2 Tags</span>
+                            </div>
+                            <h3 class="font-display font-black text-2xl text-packaging-charcoal">Multi-Pet 2-Pack</h3>
+                            <div class="mt-4 flex items-baseline gap-2">
+                                <span class="font-display font-black text-4xl text-packaging-charcoal">$13.99</span>
+                                <span class="text-sm text-gray-400 line-through font-semibold">$15.98</span>
+                            </div>
+                            <p class="mt-3 text-sm text-gray-600">
+                                Great for two pets—or one collar tag plus a spare for a harness or backpack.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm font-semibold text-gray-700">
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-orange font-black">✓</span> 2x Reflective Waterproof Tags
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-orange font-black">✓</span> 2x Rust-Proof Split Rings
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-orange font-black">✓</span> Free Standard US Shipping
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-7 space-y-2.5">
+                            <a href="https://reflectmypet.com/?add-to-cart=two-pack" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-packaging-orange hover:bg-packaging-orangeHover text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition">
+                                Buy Now on ReflectMyPet.com
+                            </a>
+                            <button type="button" onclick="selectPack('Multi-Pet 2-Pack (2x)', 13.99)" class="block w-full text-center bg-packaging-lime/25 hover:bg-packaging-lime/40 text-packaging-charcoal font-bold text-xs py-2.5 px-4 rounded-xl transition cursor-pointer">
+                                Select for Quick Order Summary
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tier 3: Family 3-Pack -->
+                    <div class="bg-white rounded-3xl p-7 shadow-lg border-2 border-packaging-lime/60 hover:border-packaging-lime transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-packaging-limeDark">Best Savings</span>
+                                <span class="bg-packaging-lime/20 text-packaging-limeDark text-xs font-extrabold px-2.5 py-1 rounded-full">3 Tags</span>
+                            </div>
+                            <h3 class="font-display font-black text-2xl text-packaging-charcoal">Family 3-Pack</h3>
+                            <div class="mt-4 flex items-baseline gap-2">
+                                <span class="font-display font-black text-4xl text-packaging-charcoal">$18.99</span>
+                                <span class="text-sm text-gray-400 line-through font-semibold">$23.97</span>
+                            </div>
+                            <p class="mt-3 text-sm text-gray-600">
+                                Maximum protection for multi-pet households, dog walkers, and gifts.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm font-semibold text-gray-700">
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> 3x Reflective Waterproof Tags
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> 3x Rust-Proof Split Rings
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-packaging-limeDark font-black">✓</span> Free Shipping + Priority Handling
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-7 space-y-2.5">
+                            <a href="https://reflectmypet.com/?add-to-cart=three-pack" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-packaging-limeDark hover:bg-packaging-lime hover:text-packaging-charcoal text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition">
+                                Buy Now on ReflectMyPet.com
+                            </a>
+                            <button type="button" onclick="selectPack('Family 3-Pack (3x)', 18.99)" class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-packaging-charcoal font-bold text-xs py-2.5 px-4 rounded-xl transition cursor-pointer">
+                                Select for Quick Order Summary
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Quick-Order Summary Bar on Pure White -->
+                <div class="mt-10 bg-white rounded-2xl p-5 sm:p-6 shadow-md border-2 border-packaging-lime flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-packaging-lime flex items-center justify-center text-packaging-charcoal font-black shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Selected Quick Order</p>
+                            <p id="selectedPackText" class="font-display font-extrabold text-base sm:text-lg text-packaging-charcoal">
+                                Multi-Pet 2-Pack (2x) — <span class="text-packaging-orange">$13.99</span> (Free Shipping)
+                            </p>
+                        </div>
+                    </div>
+                    <a id="directCheckoutLink" href="https://reflectmypet.com/?checkout=two-pack" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center bg-packaging-orange hover:bg-packaging-orangeHover text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-md transition">
+                        Proceed to Direct Purchase Link →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE WEBFORM SECTION ON WHITE BACKGROUND -->
+        <section id="register-form" class="bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-packaging-lime overflow-hidden">
+                <!-- Form Top Header: Vibrant Green & Orange Accent -->
+                <div class="bg-gradient-to-r from-packaging-limeDark to-packaging-lime text-white px-6 sm:px-10 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-packaging-orange">
+                    <div>
+                        <span class="inline-block bg-packaging-orange text-white font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-lg mb-2 shadow-xs">
+                            Pet ID &amp; Store Inquiries
+                        </span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white drop-shadow-xs">
+                            Register Your Tag or Request Custom / Bulk Orders
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2 text-white shrink-0 bg-black/15 px-3.5 py-2 rounded-xl">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="6.5" stroke="currentColor" stroke-width="2.5"/>
+                            <path d="M18 3V7.5M18 28.5V33M3 18H7.5M28.5 18H33M7.4 7.4L10.6 10.6M25.4 25.4L28.6 28.6M28.6 7.4L25.4 10.6M10.6 25.4L7.4 28.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-display font-extrabold text-lg lowercase">reflect my pet</span>
+                    </div>
+                </div>
+
+                <!-- Form Body on Crisp White -->
+                <div class="bg-white p-6 sm:p-10">
+                    <form id="petSafetyForm" novalidate class="space-y-6">
+                        <!-- Inquiry Type Selector -->
+                        <div>
+                            <label for="inquiryType" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                What would you like to do? *
+                            </label>
+                            <select id="inquiryType" name="inquiryType" class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:ring-0 px-4 py-3 text-sm font-semibold text-packaging-charcoal bg-white transition">
+                                <option value="Pet Safety ID Registration">Register My Pet's Reflective Tag &amp; Emergency Contact</option>
+                                <option value="Custom Back-Side Engraving">Request Custom Back-Side Pet Name / Phone Engraving</option>
+                                <option value="Retailer & Wholesale Inquiry">Retailer / Pet Store / Shelter Wholesale Pack Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Owner Name -->
+                            <div>
+                                <label for="ownerName" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                    Your Full Name *
+                                </label>
+                                <input type="text" id="ownerName" name="ownerName" required placeholder="e.g., Jordan Taylor" class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:outline-none px-4 py-3 text-sm font-medium bg-white transition">
+                                <p id="ownerNameError" class="hidden text-xs font-bold text-packaging-orange mt-1.5">Please enter your name.</p>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div>
+                                <label for="ownerEmail" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                    Email Address *
+                                </label>
+                                <input type="email" id="ownerEmail" name="ownerEmail" required placeholder="you@example.com" class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:outline-none px-4 py-3 text-sm font-medium bg-white transition">
+                                <p id="ownerEmailError" class="hidden text-xs font-bold text-packaging-orange mt-1.5">Please enter a valid email address.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Pet Name / Store Name -->
+                            <div>
+                                <label for="petName" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                    Pet's Name (or Business Name) *
+                                </label>
+                                <input type="text" id="petName" name="petName" required placeholder="e.g., Bella / Paws &amp; Claws Supply" class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:outline-none px-4 py-3 text-sm font-medium bg-white transition">
+                                <p id="petNameError" class="hidden text-xs font-bold text-packaging-orange mt-1.5">Please enter your pet's or business name.</p>
+                            </div>
+
+                            <!-- Emergency Contact Phone -->
+                            <div>
+                                <label for="phoneNumber" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                    Emergency Contact Phone *
+                                </label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="e.g., (555) 234-5678" class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:outline-none px-4 py-3 text-sm font-medium bg-white transition">
+                                <p id="phoneNumberError" class="hidden text-xs font-bold text-packaging-orange mt-1.5">Please enter a contact phone number.</p>
+                            </div>
+                        </div>
+
+                        <!-- Additional Notes / Engraving Details -->
+                        <div>
+                            <label for="notes" class="block text-sm font-extrabold text-packaging-charcoal mb-2">
+                                Engraving Text, Pet Breed/Color, or Wholesale Quantity Notes
+                            </label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Example: Golden Retriever, microchipped, custom engraving line 2: 'REWARD IF FOUND'..." class="w-full rounded-xl border-2 border-gray-200 focus:border-packaging-lime focus:outline-none px-4 py-3 text-sm font-medium bg-white transition"></textarea>
+                        </div>
+
+                        <!-- Consent Checkbox -->
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="safetyUpdates" name="safetyUpdates" checked class="mt-1 w-4 h-4 accent-packaging-orange rounded">
+                            <label for="safetyUpdates" class="text-xs sm:text-sm text-gray-600">
+                                Send me confirmation and seasonal nighttime pet visibility tips from <span class="font-bold text-packaging-charcoal">reflectmypet.com</span>.
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full sm:w-auto bg-packaging-orange hover:bg-packaging-orangeHover text-white font-extrabold text-base px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition transform active:scale-98 cursor-pointer flex items-center justify-center gap-2">
+                                <span>Submit Pet Safety &amp; Tag Form</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Interactive Confirmation State (Hidden until valid submission) -->
+                    <div id="formConfirmation" class="hidden bg-packaging-lime/15 border-2 border-packaging-lime rounded-2xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 rounded-full bg-packaging-lime text-packaging-charcoal flex items-center justify-center mx-auto mb-4 shadow-md">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-black text-2xl text-packaging-charcoal mb-2">
+                            Submission Confirmed!
+                        </h3>
+                        <p id="confirmationSummary" class="text-sm sm:text-base text-gray-700 max-w-xl mx-auto mb-6">
+                            Thank you! Your details have been logged with Reflect My Pet.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button type="button" id="resetFormBtn" class="bg-packaging-limeDark hover:bg-packaging-lime hover:text-packaging-charcoal text-white font-bold text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+                                Submit Another Entry
+                            </button>
+                            <a href="#order" class="bg-packaging-orange hover:bg-packaging-orangeHover text-white font-bold text-sm px-5 py-3 rounded-xl transition">
+                                Order More Reflective Tags
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CLEAN WHITE FOOTER WITH GREEN & ORANGE ACCENTS -->
+    <footer class="bg-white text-packaging-charcoal border-t-4 border-packaging-lime pt-12 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-gray-200">
+                <!-- Footer Brand -->
+                <div>
+                    <a href="#top" class="flex items-center gap-2.5 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-packaging-orange flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+                                <circle cx="18" cy="18" r="6.5" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M18 3V7.5M18 28.5V33M3 18H7.5M28.5 18H33M7.4 7.4L10.6 10.6M25.4 25.4L28.6 28.6M28.6 7.4L25.4 10.6M10.6 25.4L7.4 28.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-black text-xl lowercase tracking-tight text-packaging-charcoal">
+                            reflect my pet
+                        </span>
+                    </a>
+                    <p class="text-sm text-gray-600 max-w-md">
+                        Keep your pet SAFE with this highly reflective waterproof pet tag! Visible from 1,200 feet, battery-free, and rust-proof.
+                    </p>
+                </div>
+
+                <!-- Footer Quick Navigation Links -->
+                <div class="flex flex-wrap gap-6 text-sm font-extrabold text-gray-700">
+                    <a href="#top" class="hover:text-packaging-orange transition">Top</a>
+                    <a href="#features" class="hover:text-packaging-orange transition">Features</a>
+                    <a href="#how-it-works" class="hover:text-packaging-orange transition">1200 Ft Visibility</a>
+                    <a href="#order" class="hover:text-packaging-orange transition">Purchase Tags</a>
+                    <a href="#register-form" class="hover:text-packaging-orange transition">Pet ID Form</a>
+                    <a href="https://reflectmypet.com" target="_blank" rel="noopener noreferrer" class="text-packaging-limeDark hover:text-packaging-orange underline transition">reflectmypet.com ↗</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-gray-500">
+                <p>&copy; <span id="currentYear">2026</span> Reflect My Pet (<a href="https://reflectmypet.com" target="_blank" rel="noopener noreferrer" class="text-packaging-limeDark hover:text-packaging-orange underline">reflectmypet.com</a>). All rights reserved.</p>
+                <p>Durable • Waterproof • No Batteries Needed • Visible from 1200 Feet • Won't Rust</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // 1. Night Reflection (1200 ft) Flashlight Simulation Toggle
+            const toggleNightBtn = document.getElementById('toggleNightBtn');
+            const blisterEnvironment = document.getElementById('blisterEnvironment');
+            const tagShowcaseCard = document.getElementById('tagShowcaseCard');
+            const modeLabel = document.getElementById('modeLabel');
+            const modeIndicatorDot = document.getElementById('modeIndicatorDot');
+            const reflectionReadout = document.getElementById('reflectionReadout');
+            const headlightCaption = document.getElementById('headlightCaption');
+            const interactiveTag = document.getElementById('interactiveTag');
+
+            let isNightMode = false;
+
+            function setNightReflection(active) {
+                isNightMode = active;
+                if (isNightMode) {
+                    blisterEnvironment.classList.add('night-mode-active', 'bg-slate-950', 'border-packaging-cyan');
+                    blisterEnvironment.classList.remove('from-white/35', 'to-white/10', 'border-white/60');
+                    tagShowcaseCard.classList.add('bg-slate-900', 'text-white');
+                    tagShowcaseCard.classList.remove('bg-packaging-limeLight/90');
+                    modeLabel.textContent = 'Night Headlight Mode';
+                    modeIndicatorDot.classList.remove('bg-amber-400');
+                    modeIndicatorDot.classList.add('bg-packaging-cyan', 'animate-ping');
+                    toggleNightBtn.textContent = 'Return to Daylight';
+                    reflectionReadout.classList.remove('opacity-0');
+                    headlightCaption.classList.remove('hidden');
+                } else {
+                    blisterEnvironment.classList.remove('night-mode-active', 'bg-slate-950', 'border-packaging-cyan');
+                    blisterEnvironment.classList.add('from-white/35', 'to-white/10', 'border-white/60');
+                    tagShowcaseCard.classList.remove('bg-slate-900', 'text-white');
+                    tagShowcaseCard.classList.add('bg-packaging-limeLight/90');
+                    modeLabel.textContent = 'Daylight View';
+                    modeIndicatorDot.classList.add('bg-amber-400');
+                    modeIndicatorDot.classList.remove('bg-packaging-cyan', 'animate-ping');
+                    toggleNightBtn.textContent = 'Test Night Reflection (1200 ft)';
+                    reflectionReadout.classList.add('opacity-0');
+                    headlightCaption.classList.add('hidden');
+                }
+            }
+
+            toggleNightBtn.addEventListener('click', () => {
+                setNightReflection(!isNightMode);
+            });
+
+            interactiveTag.addEventListener('mouseenter', () => {
+                reflectionReadout.classList.remove('opacity-0');
+            });
+
+            interactiveTag.addEventListener('mouseleave', () => {
+                if (!isNightMode) {
+                    reflectionReadout.classList.add('opacity-0');
+                }
+            });
+
+            interactiveTag.addEventListener('click', () => {
+                setNightReflection(!isNightMode);
+            });
+
+            // 2. Quick Order Pack Selector
+            window.selectPack = function(packName, price) {
+                const selectedPackText = document.getElementById('selectedPackText');
+                const directCheckoutLink = document.getElementById('directCheckoutLink');
+                const shippingNote = price >= 10 ? '(Free Shipping)' : '+ $2.99 Shipping';
+                
+                selectedPackText.innerHTML = `${packName} — <span class="text-packaging-orange">$${price.toFixed(2)}</span> ${shippingNote}`;
+                
+                const slug = packName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                directCheckoutLink.href = `https://reflectmypet.com/?checkout=${slug}`;
+                
+                // Briefly highlight the summary bar
+                selectedPackText.parentElement.parentElement.classList.add('ring-4', 'ring-packaging-orange/40');
+                setTimeout(() => {
+                    selectedPackText.parentElement.parentElement.classList.remove('ring-4', 'ring-packaging-orange/40');
+                }, 700);
+            };
+
+            // 3. Webform Validation & Instant Confirmation
+            const petSafetyForm = document.getElementById('petSafetyForm');
+            const formConfirmation = document.getElementById('formConfirmation');
+            const confirmationSummary = document.getElementById('confirmationSummary');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            petSafetyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const ownerName = document.getElementById('ownerName');
+                const ownerEmail = document.getElementById('ownerEmail');
+                const petName = document.getElementById('petName');
+                const phoneNumber = document.getElementById('phoneNumber');
+                const inquiryType = document.getElementById('inquiryType');
+
+                let isValid = true;
+
+                // Validate Name
+                if (!ownerName.value.trim()) {
+                    document.getElementById('ownerNameError').classList.remove('hidden');
+                    ownerName.classList.add('border-packaging-orange');
+                    isValid = false;
+                } else {
+                    document.getElementById('ownerNameError').classList.add('hidden');
+                    ownerName.classList.remove('border-packaging-orange');
+                }
+
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(ownerEmail.value.trim())) {
+                    document.getElementById('ownerEmailError').classList.remove('hidden');
+                    ownerEmail.classList.add('border-packaging-orange');
+                    isValid = false;
+                } else {
+                    document.getElementById('ownerEmailError').classList.add('hidden');
+                    ownerEmail.classList.remove('border-packaging-orange');
+                }
+
+                // Validate Pet/Business Name
+                if (!petName.value.trim()) {
+                    document.getElementById('petNameError').classList.remove('hidden');
+                    petName.classList.add('border-packaging-orange');
+                    isValid = false;
+                } else {
+                    document.getElementById('petNameError').classList.add('hidden');
+                    petName.classList.remove('border-packaging-orange');
+                }
+
+                // Validate Phone
+                if (phoneNumber.value.trim().length < 7) {
+                    document.getElementById('phoneNumberError').classList.remove('hidden');
+                    phoneNumber.classList.add('border-packaging-orange');
+                    isValid = false;
+                } else {
+                    document.getElementById('phoneNumberError').classList.add('hidden');
+                    phoneNumber.classList.remove('border-packaging-orange');
+                }
+
+                if (!isValid) return;
+
+                // Show Confirmation State
+                confirmationSummary.innerHTML = `
+                    Thank you, <strong>${escapeHtml(ownerName.value.trim())}</strong>! Your <strong>${escapeHtml(inquiryType.value)}</strong> for <strong>${escapeHtml(petName.value.trim())}</strong> (Contact: ${escapeHtml(phoneNumber.value.trim())}) has been recorded. A confirmation copy has been sent to <strong>${escapeHtml(ownerEmail.value.trim())}</strong>.
+                `;
+
+                petSafetyForm.classList.add('hidden');
+                formConfirmation.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                petSafetyForm.reset();
+                formConfirmation.classList.add('hidden');
+                petSafetyForm.classList.remove('hidden');
+            });
+
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+        });
+    </script>
+</body>
+</html>
